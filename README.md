@@ -1,247 +1,70 @@
 Facial Emotion Detection using CNN
 📌 Project Overview
 
-This project implements a Convolutional Neural Network (CNN) to classify facial images into seven common emotions using the FER2013 dataset.
+Facial emotion recognition is an important application of artificial intelligence and computer vision that enables machines to interpret human emotions from facial expressions. In this project, a Convolutional Neural Network (CNN) was developed to classify facial images into seven different emotional categories. The system was trained and evaluated using the FER2013 dataset, which contains thousands of labeled facial images representing common human emotions.
 
-Two model implementations were developed during this project.
-
-Implementation 1 – Baseline CNN model
-
-Implementation 2 – Improved model using regularization techniques
+Two model implementations were developed during the project. The first implementation serves as the baseline CNN model, while the second implementation introduces additional techniques designed to improve training behavior and reduce overfitting. These implementations allow a comparison between a simple CNN architecture and an improved training strategy using regularization methods.
 
 🎯 Objective
 
-The objective of this project is to detect human emotions from facial images.
-
-The model classifies faces into the following emotions:
-
-😠 Angry
-
-🤢 Disgust
-
-😨 Fear
-
-😄 Happy
-
-😢 Sad
-
-😲 Surprise
-
-😐 Neutral
+The main objective of this project is to build a deep learning model capable of recognizing human emotions from facial images. The model was designed to classify facial expressions into seven categories: Angry, Disgust, Fear, Happy, Sad, Surprise, and Neutral. By learning visual features from facial images, the CNN model attempts to predict the emotional state represented in each image.
 
 📂 Dataset
 
-Dataset Name: FER2013
-Source: Kaggle (downloaded using KaggleHub)
+The dataset used in this project is the FER2013 facial expression dataset obtained from Kaggle. The dataset contains a large collection of grayscale facial images labeled with different emotions. Each image represents a cropped face captured under various lighting conditions and facial poses.
 
-Total images in dataset: 35,887
+The complete dataset contains 35,887 images. These images were divided into three groups for model development. The training set contains 28,709 images used to train the neural network. The validation set contains 3,589 images used to monitor model performance during training. The test set contains another 3,589 images used for final evaluation.
 
-Dataset split:
-
-Training images: 28,709
-
-Validation images: 3,589
-
-Test images: 3,589
-
-Label mapping used:
-
-0 – Angry
-
-1 – Disgust
-
-2 – Fear
-
-3 – Happy
-
-4 – Sad
-
-5 – Surprise
-
-6 – Neutral
+The dataset labels represent seven emotions. Label 0 corresponds to Angry, label 1 represents Disgust, label 2 represents Fear, label 3 represents Happy, label 4 represents Sad, label 5 represents Surprise, and label 6 represents Neutral.
 
 🧠 Implementation 1 – Baseline CNN
 
-Implementation 1 uses a basic Convolutional Neural Network architecture to classify facial emotions.
+The first implementation was developed as a baseline model using a standard Convolutional Neural Network architecture. The model consists of several convolutional layers that extract visual features from the input images. These layers are followed by pooling layers that reduce spatial dimensions while preserving important information. After feature extraction, the output is flattened and passed through fully connected layers to perform classification.
 
-🏗 Model Architecture
-
-The CNN model includes several convolution and dense layers.
-
-Architecture structure:
-
-Convolution layer with 32 filters followed by max pooling
-
-Convolution layer with 64 filters followed by max pooling
-
-Convolution layer with 128 filters followed by max pooling
-
-Flatten layer
-
-Dense layer with 128 neurons using ReLU activation
-
-Output layer with 7 neurons using Softmax activation
-
-Total number of parameters: 1,732,679
+The final output layer contains seven neurons with a Softmax activation function, allowing the model to predict probabilities for each emotion category. The total number of trainable parameters in the model is 1,732,679.
 
 ⚙️ Training Configuration
 
-The model was trained with the following settings:
+The baseline model was trained using facial images resized to 96 by 96 pixels. A batch size of 32 images was used during training, meaning the model processes 32 images before updating its weights. The model was trained for 10 epochs using the Adam optimizer. The loss function used for training was Sparse Categorical Crossentropy, which is suitable for multi-class classification problems where labels are represented as integers.
 
-Image size: 96 × 96
+📊 Results of Implementation 1
 
-Batch size: 32
-
-Epochs: 10
-
-Optimizer: Adam
-
-Loss function: Sparse Categorical Crossentropy
-
-📊 Results
-
-The baseline model achieved the following results:
-
-Training accuracy: 94.34%
-
-Validation accuracy: 53.94%
-
-The large difference between training accuracy and validation accuracy indicates overfitting, which is common in baseline CNN models.
+After training, the baseline CNN model achieved a training accuracy of 94.34 percent. The validation accuracy obtained from the validation dataset was 53.94 percent. The significant difference between training accuracy and validation accuracy indicates that the model experienced overfitting. This means the model learned the training data very well but struggled to generalize to unseen images.
 
 📈 Evaluation
 
-To evaluate model performance, the following analyses were performed:
-
-📉 Training and validation accuracy graphs
-
-📉 Training and validation loss graphs
-
-🔍 Confusion matrix for emotion classification
-
-🖼 Sample predictions of the model
-
-💾 Saved Model
-
-The trained model was saved as:
-
-emotion_model_v1.h5
-
-emotion_model_v1.keras
+Several evaluation techniques were used to analyze model performance. Accuracy and loss graphs were generated to visualize how the model learned during training. A confusion matrix was created to observe how well the model classified each emotion category. Sample predictions were also displayed to verify the model’s predictions on test images.
 
 🚀 Implementation 2 – Improved CNN
 
-Implementation 2 was developed to improve the baseline model by applying techniques to reduce overfitting and improve generalization.
+The second implementation was designed to improve the baseline model by introducing techniques that reduce overfitting and improve generalization. The architecture of the CNN remained mostly similar, but additional training strategies were introduced to improve model behavior.
 
-🔧 Techniques Applied
+Implementation 2 focuses on applying regularization methods during training. These techniques help the model learn more generalized patterns instead of memorizing training data.
 
-Three main techniques were introduced.
+🔧 Techniques Applied in Implementation 2
 
-🔄 Data Augmentation
+Three important techniques were introduced in the second implementation. The first technique is data augmentation. Data augmentation increases the diversity of the training dataset by applying transformations such as flipping, rotation, and zoom to the images. This allows the model to learn facial features under slightly different conditions.
 
-Data augmentation was used to increase the diversity of the training dataset.
+The second technique is dropout regularization. Dropout layers were added after dense layers with a dropout rate of 0.3. During training, dropout randomly disables a portion of neurons, forcing the model to learn stronger and more distributed features.
 
-Training images were randomly transformed using operations such as:
+The third technique used is early stopping. Early stopping monitors validation loss during training and automatically stops the training process when validation performance stops improving. This prevents unnecessary training and helps reduce overfitting.
 
-Horizontal flipping
+📊 Results of Implementation 2
 
-Rotation
-
-Zoom
-
-This helps the model learn more robust facial features.
-
-🎯 Dropout Regularization
-
-Dropout layers were added after dense layers with a dropout rate of 0.3.
-
-This technique randomly disables neurons during training to prevent the model from memorizing the training data.
-
-⏹ Early Stopping
-
-Early stopping was applied to automatically stop training when validation loss stopped improving.
-
-This prevents unnecessary training and helps control overfitting.
-
-⚙️ Training Configuration
-
-The improved model used the following settings:
-
-Image size: 96 × 96
-
-Batch size: 32
-
-Maximum epochs: 20
-
-Optimizer: Adam
-
-Loss function: Sparse Categorical Crossentropy
-
-Training automatically stopped when validation loss stopped improving.
-
-📊 Results
-
-The improved model achieved:
-
-Training accuracy: approximately 68%
-
-Validation accuracy: approximately 52.10%
-
-Although the validation accuracy did not exceed the baseline model, the use of regularization techniques improved the training methodology and stability.
+The improved model achieved a training accuracy of approximately 68 percent and a validation accuracy of approximately 52.10 percent. Although the validation accuracy did not surpass the baseline model, the training process became more controlled due to the introduction of regularization techniques. These techniques helped reduce excessive memorization of training data.
 
 🔍 Model Comparison
 
-Implementation 1 achieved slightly higher validation accuracy but showed stronger overfitting.
-
-Implementation 2 applied data augmentation, dropout, and early stopping to improve model generalization and control training behavior.
-
-📈 Evaluation
-
-Both implementations were evaluated using:
-
-Accuracy and loss curves
-
-Confusion matrix analysis
-
-Sample prediction visualization
-
-These evaluation methods helped analyze model performance and detect overfitting.
+When comparing the two implementations, the baseline model achieved slightly higher validation accuracy but showed stronger signs of overfitting due to the large gap between training and validation performance. The improved model introduced techniques such as data augmentation, dropout, and early stopping to regulate the training process. While these techniques improved training stability, the validation accuracy remained slightly lower than the baseline model.
 
 🛠 Technologies Used
 
-The following tools and libraries were used:
-
-🐍 Python
-
-🤖 TensorFlow / Keras
-
-🔢 NumPy
-
-📊 Matplotlib
-
-📚 Scikit-learn
-
-☁ Google Colab
+This project was developed using several tools and libraries commonly used in deep learning projects. The programming language used was Python. The deep learning framework used for building the neural network was TensorFlow with the Keras API. Additional libraries such as NumPy and Matplotlib were used for data handling and visualization. Scikit-learn was used for generating evaluation metrics such as the confusion matrix. The project was developed and executed using Google Colab.
 
 📁 Repository Structure
 
-The repository includes:
-
-Implementation1_Image_Classification.ipynb
-
-Implementation2_Image_Classification.ipynb
-
-emotion_model_v1.h5
-
-emotion_model_v2.h5
-
-README.md
+The project repository contains the notebook files for both implementations along with the trained models and documentation. The repository includes the notebook for Implementation 1, the notebook for Implementation 2, the trained model files for both implementations, and the README documentation describing the project.
 
 🚀 Future Improvements
 
-Possible future improvements include:
-
-Applying transfer learning using models such as VGG16 or EfficientNet
-
-Increasing dataset diversity with additional augmentation techniques
-
-Performing hyperparameter tuning to improve model performance
+Although the project successfully demonstrates facial emotion detection using CNNs, several improvements can be made in the future. Transfer learning techniques using pretrained models such as VGG16, ResNet, or EfficientNet could improve accuracy. Increasing dataset diversity through advanced augmentation techniques could also improve generalization. Additionally, further hyperparameter tuning may lead to improved validation performance.
